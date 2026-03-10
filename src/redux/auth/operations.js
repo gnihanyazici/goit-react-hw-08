@@ -52,14 +52,22 @@ export const logout = createAsyncThunk(
 export const refreshUser = createAsyncThunk(
   'auth/refresh',
   async (_, thunkAPI) => {
+    // 1. Adım: Redux state'inden (Persist ile kaydedilmiş) token'ı alıyoruz
     const state = thunkAPI.getState();
-    const token = state.auth.token;
+    const persistedToken = state.auth.token;
 
-    if (!token) return thunkAPI.rejectWithValue('No token');
-
-    setAuthHeader(token);
+    // 2. Adım: Eğer token yoksa (kullanıcı daha önce hiç giriş yapmadıysa), 
+    // boşuna API'ye istek atıp 401 hatası alma, işlemi doğrudan iptal et.
+    if (persistedToken === null) {
+      return thunkAPI.rejectWithValue('Unable to fetch user');
+    }
 
     try {
+      // 3. Adım: Token elimizde var! İstek atmadan önce bunu Axios'un başlığına ekle.
+      // (Bu fonksiyonu dosyanın yukarısında tanımlamıştınız: axios.defaults.headers.common...)
+      setAuthHeader(persistedToken); 
+
+      // 4. Adım: Artık bilet elimizde, güvenle içeri girip kullanıcı verisini alabiliriz.
       const res = await axios.get('/users/current');
       return res.data;
     } catch (error) {

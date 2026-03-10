@@ -1,23 +1,24 @@
-import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { fetchContacts } from '../../redux/contacts/operations';
+import { deleteContact } from '../../redux/contacts/operations';
+import css from './Contact.module.css';
 
-import ContactForm from '../../components/ContactForm/ContactForm';
-import ContactList from '../../components/ContactList/ContactList';
-import Filter from '../../components/Filter/Filter';
-
-export default function Contacts() {
+export default function Contact({ contact: { id, name, number } }) {
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    dispatch(fetchContacts());
-  }, [dispatch]);
+  const handleDelete = () => {
+    dispatch(deleteContact(id));
+  };
 
   return (
-    <>
-      <ContactForm />
-      <Filter />
-      <ContactList />
-    </>
+    <div className={css.container}>
+      <div className={css.info}>
+        <p className={css.text}>👤 {name}</p>
+        <p className={css.text}>📞 {number}</p>
+      </div>
+      
+      <button className={css.button} type="button" onClick={handleDelete}>
+        Delete
+      </button>
+    </div>
   );
 }

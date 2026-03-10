@@ -9,14 +9,18 @@ import Filter from '../../components/Filter/Filter';
 export default function ContactsPage() {
   const dispatch = useDispatch();
 
-useEffect(() => {
-  dispatch(fetchContacts());
-}, []);
+  useEffect(() => {
+    dispatch(fetchContacts());
+  }, [dispatch]);
 
   return (
     <>
-      <ContactForm />
-      <Filter />
+    <h1>Donma Testi Başlıyor...</h1>
+      {/* Aşağıdaki 3 satırı geçici olarak yoruma alıyoruz! 
+        Eğer sayfa donmazsa, suçlu bunlardan birinin içinde demektir.
+      */}
+       <ContactForm />
+       <Filter />
       <ContactList />
     </>
   );

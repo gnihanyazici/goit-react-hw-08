@@ -10,8 +10,10 @@ export default function ContactList() {
 
   return (
     <ul>
-      {contacts.map(contact => (
-  <Contact key={contact.id} contact={contact} />
+     {contacts.map((contact) => (
+        <li key={contact.id}>
+          <Contact contact={contact} />
+        </li>
 ))}
     </ul>
   );

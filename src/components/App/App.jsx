@@ -16,13 +16,9 @@ export default function App() {
   const dispatch = useDispatch();
   const isRefreshing = useSelector(selectIsRefreshing);
 
-  const token = useSelector(state => state.auth.token);
-
-  useEffect(() => {
-    if (token) {
-      dispatch(refreshUser());
-    }
-  }, [dispatch, token]);
+ useEffect(() => {
+    dispatch(refreshUser());
+  }, [dispatch]);
 
   if (isRefreshing) return <p>Refreshing...</p>;
   return (

@@ -1,15 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 
-const setAuthHeader = token => {
-  axios.defaults.headers.common.Authorization = `Bearer ${token}`;
-};
-
-const clearAuthHeader = () => {
-  axios.defaults.headers.common.Authorization = '';
-};
-
-
 export const fetchContacts = createAsyncThunk(
   'contacts/fetchAll',
   async (_, thunkAPI) => {
@@ -23,7 +14,7 @@ export const fetchContacts = createAsyncThunk(
 );
 
 export const addContact = createAsyncThunk(
-  'contacts/add',
+  'contacts/addContact', // İsimlendirmeyi belirginleştirmek iyi bir pratiktir
   async (contact, thunkAPI) => {
     try {
       const res = await axios.post('/contacts', contact);
@@ -35,10 +26,13 @@ export const addContact = createAsyncThunk(
 );
 
 export const deleteContact = createAsyncThunk(
-  'contacts/delete',
+  'contacts/deleteContact',
   async (id, thunkAPI) => {
-    await axios.delete(`/contacts/${id}`);
-    return id;
+    try {
+      const res = await axios.delete(`/contacts/${id}`);
+      return res.data; // API silinen objeyi döndürür
+    } catch (error) {
+      return thunkAPI.rejectWithValue(error.message);
+    }
   }
 );
-
