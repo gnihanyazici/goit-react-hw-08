@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { refreshUser } from "../../redux/auth/operations";
 import { selectIsRefreshing } from "../../redux/auth/selectors";
 
-import Layout from "../layout/Layout";
+import Layout from "../Layout/Layout";
 import Home from "../../pages/Home/Home";
 import Login from "../../pages/Login/Login";
 import Registration from "../../pages/Registration/Registration";
